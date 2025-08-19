@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Streaming TTS</title>
+</head>
+<body>
+  <h2>Streaming Text-to-Speech</h2>
+  <div id="output"></div>
+ 
+  <script>
+
+
+
+
+const messages = [
+  { text: "" },
+  { text: "What" },
+  { text: "What a" },
+  { text: "What a beautiful" },
+  { text: "What a beautiful morning" },
+  { text: "What a beautiful morning it" },
+  { text: "What a beautiful morning it is!" },
+  { text: "What a beautiful morning it is! The" },
+  { text: "What a beautiful morning it is! The sun" },
+  { text: "What a beautiful morning it is! The sun is" },
+  { text: "What a beautiful morning it is! The sun is shining," },
+  { text: "What a beautiful morning it is! The sun is shining, and" },
+  { text: "What a beautiful morning it is! The sun is shining, and the" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies." },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now?" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air." },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather stays" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather stays this" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather stays this nice" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather stays this nice all" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather stays this nice all day." },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather stays this nice all day. I'm" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather stays this nice all day. I'm so" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather stays this nice all day. I'm so excited" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather stays this nice all day. I'm so excited for" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather stays this nice all day. I'm so excited for the" },
+  { text: "What a beautiful morning it is! The sun is shining, and the birds are singing their sweet melodies. Don't you agree that a walk in the park would be perfect right now? I can't wait to get outside and enjoy the fresh air. I hope the weather stays this nice all day. I'm so excited for the weekend!" },
+];
+
+
+
+function speak(text) {
+      const utter = new SpeechSynthesisUtterance(text);
+      speechSynthesis.speak(utter);
+    }
+ 
+    // function processStreamedMessage(currentText) {
+    //   const currentWords = currentText.trim().split(/\s+/);
+    //   const newWords = currentWords.slice(previousWords.length);
+    //   newWords.forEach(word => {
+    //     if (word) {
+    //       speak(word);
+    //       display(word);
+    //     }
+    //   });
+    //   previousWords = currentWords;
+    // }
+ 
+    // function display(text) {
+    //   const div = document.getElementById("output");
+    //   const span = document.createElement("span");
+    //   span.textContent = text + " ";
+    //   div.appendChild(span);
+    // }
+
+    let sentenceBuffer = [];
+let previousWords = []; 
+
+// function processStreamedMessage(currentText) {
+//   const currentWords = currentText.trim().split(/\s+/);
+//   const newWords = currentWords.slice(previousWords.length);
+
+//   newWords.forEach(word => {
+//     if (word) {
+//       sentenceBuffer.push(word);
+//       display(word); // Display each new word immediately
+
+//       // Check for sentence-ending punctuation
+//       if (word.endsWith('.') || word.endsWith('?') || word.endsWith('!')) {
+//         const sentence = sentenceBuffer.join(' ');
+//         speak(sentence);
+//         sentenceBuffer = []; // Clear the buffer for the next sentence
+//       }
+//     }
+//   });
+
+//   previousWords = currentWords;
+// }
+
+function processStreamedMessage(currentText) {
+  const currentWords = currentText.trim().split(/\s+/);
+  const newWords = currentWords.slice(previousWords.length);
+
+  newWords.forEach(word => {
+    if (word) {
+      sentenceBuffer.push(word);
+      display(word); // Display each new word immediately
+
+      // Check for sentence-ending punctuation, including a comma and semicolon
+      const lastChar = word.slice(-1);
+      if (
+        lastChar === '.' ||
+        lastChar === '?' ||
+        lastChar === '!' ||
+        lastChar === ':' ||
+        lastChar === ';'
+      ) {
+        const sentence = sentenceBuffer.join(' ');
+        speak(sentence);
+        sentenceBuffer = []; // Clear the buffer for the next sentence
+      }
+    }
+  });
+
+  //Speak every 4 words as a separate rule
+//   if (sentenceBuffer.length >= 4) {
+//     const sentence = sentenceBuffer.splice(0, 4).join(' ');
+//     speak(sentence);
+//   }
+
+  previousWords = currentWords;
+}
+
+function display(text) {
+  const div = document.getElementById("output");
+  div.innerHTML += text + " ";
+}
+ 
+    
+    let index = 0;
+    const interval = setInterval(() => {
+      if (index >= messages.length) {
+        clearInterval(interval);
+        return;
+      }
+      const msg = messages[index];
+      processStreamedMessage(msg.text);
+      index++;
+    }, 600); 
+ 
+  </script>
+
+</body>
+</html>
+ 
